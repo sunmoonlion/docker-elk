@@ -3,7 +3,10 @@
 
 elasticsearch:
   client:
-    hosts: [ http://elasticsearch:9200 ]
+    hosts: [ https://elasticsearch:9200 ]
+    ssl.certificate_authorities: [ config/certs/ca/ca.crt ]
+    username: ${ELASTIC_USER:-elastic}
+    password: ${ELASTIC_PASSWORD:-changeme}
   other_settings:
     username: elastic
     password: ${ELASTIC_PASSWORD}

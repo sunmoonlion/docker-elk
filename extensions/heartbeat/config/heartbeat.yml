@@ -8,7 +8,8 @@ heartbeat.monitors:
 - type: http
   schedule: '@every 5s'
   urls:
-    - http://elasticsearch:9200
+    - https://elasticsearch:9200
+  ssl.certificate_authorities: [ config/certs/ca/ca.crt ]
   username: heartbeat_internal
   password: ${HEARTBEAT_INTERNAL_PASSWORD}
 
@@ -27,9 +28,10 @@ monitoring:
     password: ${BEATS_SYSTEM_PASSWORD}
 
 output.elasticsearch:
-  hosts: [ http://elasticsearch:9200 ]
-  username: heartbeat_internal
-  password: ${HEARTBEAT_INTERNAL_PASSWORD}
+  hosts: [ https://elasticsearch:9200 ]
+  ssl.certificate_authorities: [ config/certs/ca/ca.crt ]
+  username: ${ELASTIC_USER:-elastic}
+  password: ${ELASTIC_PASSWORD:-changeme}
 
 ## HTTP endpoint for health checking
 ## https://www.elastic.co/guide/en/beats/heartbeat/current/http-endpoint.html
@@ -38,3 +40,9 @@ output.elasticsearch:
 http:
   enabled: true
   host: 0.0.0.0
+
+monitoring.elasticsearch:
+  hosts: [ https://elasticsearch:9200 ]
+  ssl.certificate_authorities: [ config/certs/ca/ca.crt ]
+  username: ${ELASTIC_USER:-elastic}
+  password: ${ELASTIC_PASSWORD:-changeme}

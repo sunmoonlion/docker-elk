@@ -41,9 +41,16 @@ monitoring:
     password: ${BEATS_SYSTEM_PASSWORD}
 
 output.elasticsearch:
-  hosts: [ http://elasticsearch:9200 ]
-  username: filebeat_internal
-  password: ${FILEBEAT_INTERNAL_PASSWORD}
+  hosts: [ https://elasticsearch:9200 ]
+  ssl.certificate_authorities: [ config/certs/ca/ca.crt ]
+  username: ${ELASTIC_USER:-elastic}
+  password: ${ELASTIC_PASSWORD:-changeme}
+
+monitoring.elasticsearch:
+  hosts: [ https://elasticsearch:9200 ]
+  ssl.certificate_authorities: [ config/certs/ca/ca.crt ]
+  username: ${ELASTIC_USER:-elastic}
+  password: ${ELASTIC_PASSWORD:-changeme}
 
 ## HTTP endpoint for health checking
 ## https://www.elastic.co/guide/en/beats/filebeat/current/http-endpoint.html
