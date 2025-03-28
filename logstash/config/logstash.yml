@@ -5,3 +5,10 @@
 http.host: 0.0.0.0
 
 node.name: logstash
+
+## SSL/TLS settings
+xpack.monitoring.enabled: true
+xpack.monitoring.elasticsearch.hosts: [ https://elasticsearch:9200 ]
+xpack.monitoring.elasticsearch.ssl.certificate_authorities: [ config/certs/ca/ca.crt ]
+xpack.monitoring.elasticsearch.username: logstash_internal
+xpack.monitoring.elasticsearch.password: ${LOGSTASH_INTERNAL_PASSWORD}
