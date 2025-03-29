@@ -14,7 +14,9 @@ services:
   # due to the non-default profile it belongs to. To run it, either provide the
   # '--profile=setup' CLI flag to Compose commands, or "up" the service by name
   # such as 'docker compose up setup'.
-  p1-s-es-setup-master-1:
+  ca:
+    profiles:
+      - ca 
     image: my_elasticsearch:8.10.1
     container_name: container-p1-s-es-setup-master-1
     volumes:
@@ -90,6 +92,10 @@ services:
       - elasticsearch
 
   elasticsearch:
+    profiles:
+      - setup
+      - ca
+      - main
     build:
       context: elasticsearch/
       args:
@@ -129,6 +135,8 @@ services:
       retries: 120
 
   logstash:
+    profiles:
+      - main
     depends_on:
       elasticsearch:
         condition: service_healthy
@@ -141,6 +149,7 @@ services:
       - ./logstash/config/pipelines.yml:/usr/share/logstash/config/pipelines.yml
       - ./logstash/config/pipelines:/usr/share/logstash/config/pipelines
       - ./logstash/pipeline:/usr/share/logstash/pipeline:ro,Z
+      - ./logstash/drivers:/usr/share/logstash/drivers:ro,Z
       - certs:/usr/share/logstash/config/certs
     ports:
       - 5044:5044
@@ -155,6 +164,8 @@ services:
     restart: unless-stopped
 
   kibana:
+    profiles:
+      - main
     depends_on:
       elasticsearch:
         condition: service_healthy
