@@ -14,7 +14,6 @@ xpack.monitoring.elasticsearch.username: logstash_internal
 xpack.monitoring.elasticsearch.password: ${LOGSTASH_INTERNAL_PASSWORD}
 
 ## 路径配置
-path.config: /usr/share/logstash/config/pipelines
 path.logs: /var/log/logstash
 
 ## 管道配置
