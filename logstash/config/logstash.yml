@@ -23,7 +23,4 @@ config.support_escapes: true
 
 ## 连接设置
 xpack.monitoring.elasticsearch.ssl.verification_mode: certificate
-xpack.monitoring.elasticsearch.ssl.enabled: true
 xpack.monitoring.elasticsearch.ssl.supported_protocols: ["TLSv1.2", "TLSv1.3"]
-xpack.monitoring.elasticsearch.ssl.truststore.path: "config/certs/ca/ca.crt"
-xpack.monitoring.elasticsearch.ssl.truststore.type: "PEM"
