@@ -146,8 +146,6 @@ services:
         ELASTIC_VERSION: ${ELASTIC_VERSION}
     volumes:
       - ./logstash/config/logstash.yml:/usr/share/logstash/config/logstash.yml
-      - ./logstash/config/pipelines.yml:/usr/share/logstash/config/pipelines.yml
-      - ./logstash/config/pipelines:/usr/share/logstash/config/pipelines
       - ./logstash/pipeline:/usr/share/logstash/pipeline:ro,Z
       - ./logstash/drivers:/usr/share/logstash/drivers:ro,Z
       - certs:/usr/share/logstash/config/certs
