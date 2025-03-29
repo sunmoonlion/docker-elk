@@ -165,7 +165,7 @@ services:
       test:
         [
           "CMD-SHELL",
-          "curl -s -I --cacert config/certs/ca/ca.crt https://localhost:9600 | grep -q 'HTTP/1.1 200 OK'"
+          "curl -s -I http://localhost:9600 | grep -q 'HTTP/1.1 200 OK'"
         ]
       interval: 10s
       timeout: 10s
