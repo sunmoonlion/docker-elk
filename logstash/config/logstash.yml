@@ -23,8 +23,7 @@ config.support_escapes: true
 
 ## 连接设置
 xpack.monitoring.elasticsearch.ssl.verification_mode: certificate
-xpack.monitoring.elasticsearch.connection_timeout: 60s
-xpack.monitoring.elasticsearch.socket_timeout: 60s
-xpack.monitoring.elasticsearch.retry_initial_interval: 5s
-xpack.monitoring.elasticsearch.retry_max_interval: 30s
-xpack.monitoring.elasticsearch.retry_on_conflict: 5
+xpack.monitoring.elasticsearch.ssl.enabled: true
+xpack.monitoring.elasticsearch.ssl.supported_protocols: ["TLSv1.2", "TLSv1.3"]
+xpack.monitoring.elasticsearch.ssl.truststore.path: "config/certs/ca/ca.crt"
+xpack.monitoring.elasticsearch.ssl.truststore.type: "PEM"
