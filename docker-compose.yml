@@ -137,6 +137,7 @@ services:
   logstash:
     profiles:
       - main
+    container_name: container-p1-s-logstash-1
     depends_on:
       elasticsearch:
         condition: service_healthy
@@ -160,6 +161,15 @@ services:
     networks:
       - elk
     restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "curl -s -I --cacert config/certs/ca/ca.crt https://localhost:9600 | grep -q 'HTTP/1.1 200 OK'"
+        ]
+      interval: 10s
+      timeout: 10s
+      retries: 120
 
   kibana:
     profiles:
