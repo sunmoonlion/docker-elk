@@ -1,0 +1,36 @@
+outputs:
+  default:
+    type: elasticsearch
+    hosts: ["https://elasticsearch:9200"]
+    protocol: https
+    ssl:
+      certificate_authorities: ["/usr/share/elastic-agent/config/certs/ca/ca.crt"]
+      verification_mode: certificate
+
+inputs:
+  - type: fleet-server
+    id: fleet-server-default
+    server:
+      host: 0.0.0.0
+      port: 8220
+      ssl:
+        enabled: true
+        certificate: /usr/share/elastic-agent/config/certs/elasticsearch/elasticsearch.crt
+        key: /usr/share/elastic-agent/config/certs/elasticsearch/elasticsearch.key
+        certificate_authorities: ["/usr/share/elastic-agent/config/certs/ca/ca.crt"]
+
+fleet:
+  enabled: true
+  host: "https://kibana:5601"
+  elasticsearch_host: "https://elasticsearch:9200"
+  ca: "/usr/share/elastic-agent/config/certs/ca/ca.crt"
+  ssl:
+    enabled: true
+    verification_mode: certificate
+    certificate_authorities: ["/usr/share/elastic-agent/config/certs/ca/ca.crt"]
+
+agent:
+  monitoring:
+    enabled: true
+    logs: true
+    metrics: true 
